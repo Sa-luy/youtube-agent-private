@@ -57,6 +57,7 @@ class HookQAService {
       `3. zeroFillerPunch (0-2): Hits instantly in the first 5 words with zero throat-clearing?\n` +
       `4. visualEmotion (0-2): Triggers vivid mental imagery, disbelief, irony, or tension?\n` +
       `5. titleAlignment (0-2): Pays off/deepens the title immediately without repeating it verbatim?\n` +
+      `\nCRITICAL FACTUAL RULE for rewrittenHooks: Stay 100% faithful to verified facts in the script/context. NEVER invent quotes, myths, or unverified legends (e.g. never fabricate 'hot coffee', fake injuries, or sensationalized dates not supported by history). If a hook contains a factual myth, flag it in weaknesses and cap its score below 7.0.\n` +
       `\nRespond ONLY with valid JSON (no markdown fences):\n` +
       `{\n` +
       `  "score": <number 0-10>,\n` +

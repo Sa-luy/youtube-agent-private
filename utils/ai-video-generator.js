@@ -354,9 +354,21 @@ class AIVideoGenerator {
   async generateEdgeTTS(text, outputPath, voiceOverride = null) {
     await fs.mkdir(path.dirname(outputPath), { recursive: true });
     const voice = voiceOverride || this.edgeTtsVoice || 'en-US-AndrewNeural';
-    await execFileAsync('edge-tts', ['--voice', voice, '--text', text, '--write-media', outputPath], {
-      timeout: 120000
-    });
+    const edgeBin = process.env.EDGE_TTS_PATH || 'edge-tts';
+    try {
+      await execFileAsync(edgeBin, ['--voice', voice, '--text', text, '--write-media', outputPath], {
+        timeout: 120000
+      });
+    } catch (err) {
+      if (err.code === 'ENOENT' && process.platform === 'win32' && process.env.LOCALAPPDATA) {
+        const fallbackBin = path.join(process.env.LOCALAPPDATA, 'Programs', 'Python', 'Python312', 'Scripts', 'edge-tts.exe');
+        await execFileAsync(fallbackBin, ['--voice', voice, '--text', text, '--write-media', outputPath], {
+          timeout: 120000
+        });
+      } else {
+        throw err;
+      }
+    }
     this.logger.info(`Edge-TTS generation complete (${voice})`);
     return outputPath;
   }

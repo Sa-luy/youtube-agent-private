@@ -152,7 +152,7 @@ class ShortsRepurposingService {
     }
     if (input.captionStyle !== undefined) {
       if (!isValidCaptionStyle(input.captionStyle)) {
-        throw new Error('Short caption style must be kinetic-pop, karaoke-bold, clean-bottom, or classic-srt');
+        throw new Error('Short caption style must be kinetic-pop, kinetic-cyan, kinetic-orange, karaoke-bold, clean-bottom, or classic-srt');
       }
       changes.captionStyle = input.captionStyle;
     }

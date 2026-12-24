@@ -98,3 +98,14 @@ data/workspaces/
 
 # Claude worktrees
 .claude/worktrees/
+
+# Laptop 2 isolated secrets, generated media, and channel branding
+config/client_secret*.json
+data/launch-batch/
+assets/bgm/
+assets/branding/
+*.srt
+*.ass
+*.webp
+MORNING_CHECKLIST.md
+
