@@ -9,8 +9,30 @@ const STOP_WORDS = new Set([
   'will', 'would', 'could', 'should', 'been', 'being', 'more', 'most', 'some',
   'very', 'just', 'like', 'make', 'made', 'over', 'under', 'only', 'also',
   'scene', 'cinematic', 'shot', 'camera', 'movement', 'captions', 'screen', 'text',
-  'explanatory', 'b-roll', 'natural', 'motion', 'coherent', 'lighting', 'opening'
+  'explanatory', 'b-roll', 'natural', 'motion', 'coherent', 'lighting', 'opening',
+  'hook', 'introduction', 'intro', 'conclusion', 'outro', 'call', 'action',
+  'subscribe', 'everyone', 'welcome', 'back', 'channel', 'today', 'need', 'know',
+  'everything', 'despite', 'immediate', 'operating', 'instead', 'weekly', 'deep',
+  'paid', 'thousands', 'reality', 'tragedy', 'dream', 'legacy', 'noise', 'economic'
 ]);
+
+const REJECT_TAGS_RE = /\b(new\s*year|happy\s*new|countdown|fireworks|christmas|halloween|valentine|heart|balloon|romance|love|wedding|birthday|celebration|holiday|party|confetti|subscribe|outro|intro|logo|title|lower\s*third|glitch|static|white\s*noise|tv\s*noise|snow\s*noise|cartoon|comic|anime|doodle|chalkboard|illustration|vector|3d-?animation|cgi|green-?screen|chroma-?key|isolated|fountain|wallpaper|bokeh|abstract|neon|template|promo|greeting|wish|201\d|202\d)\b/i;
+
+function isCleanStockHit(hit, query = '') {
+  const tags = String(hit?.tags || '').toLowerCase();
+  if (!tags) return true;
+  if (REJECT_TAGS_RE.test(tags)) return false;
+  if (Number(hit?.duration || 0) > 0 && Number(hit.duration) < 4) return false;
+  const queryTerms = String(query || '')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(w => w.length >= 3 && !/^\d+$/.test(w));
+  if (queryTerms.length) {
+    const matched = queryTerms.some(term => tags.includes(term));
+    if (!matched) return false;
+  }
+  return true;
+}
 
 function extractSearchQuery(prompt = '', fallback = 'technology workspace') {
   const words = String(prompt || '')
@@ -98,18 +120,20 @@ class StockBRollService {
   async searchPixabay(query, { mediaType = 'video', orientation = 'landscape', perPage = 3 } = {}) {
     if (!this.pixabayApiKey) return [];
     const pxOrientation = orientation === 'portrait' ? 'vertical' : 'horizontal';
+    const fetchCount = Math.max(10, perPage);
     const endpoint = mediaType === 'photo'
-      ? `https://pixabay.com/api/?key=${encodeURIComponent(this.pixabayApiKey)}&q=${encodeURIComponent(query)}&image_type=photo&orientation=${pxOrientation}&safesearch=true&per_page=${Math.max(3, perPage)}`
-      : `https://pixabay.com/api/videos/?key=${encodeURIComponent(this.pixabayApiKey)}&q=${encodeURIComponent(query)}&safesearch=true&per_page=${Math.max(3, perPage)}`;
+      ? `https://pixabay.com/api/?key=${encodeURIComponent(this.pixabayApiKey)}&q=${encodeURIComponent(query)}&image_type=photo&orientation=${pxOrientation}&safesearch=true&per_page=${fetchCount}`
+      : `https://pixabay.com/api/videos/?key=${encodeURIComponent(this.pixabayApiKey)}&q=${encodeURIComponent(query)}&video_type=film&safesearch=true&per_page=${fetchCount}`;
 
     const response = await this.fetchImpl(endpoint);
     if (!response.ok) {
       throw new Error(`Pixabay ${mediaType} search failed (${response.status})`);
     }
     const payload = await response.json();
+    const cleanHits = (payload.hits || []).filter(hit => isCleanStockHit(hit, query));
 
     if (mediaType === 'photo') {
-      return (payload.hits || []).map(hit => ({
+      return cleanHits.map(hit => ({
         provider: 'pixabay',
         mediaType: 'image',
         externalId: String(hit.id),
@@ -124,7 +148,7 @@ class StockBRollService {
       })).filter(item => item.downloadUrl);
     }
 
-    return (payload.hits || []).map(hit => {
+    return cleanHits.map(hit => {
       const candidate = hit.videos?.medium || hit.videos?.large || hit.videos?.small;
       if (!candidate?.url) return null;
       return {
@@ -138,13 +162,14 @@ class StockBRollService {
         license: 'Pixabay Content License (free commercial use)',
         width: candidate.width,
         height: candidate.height,
-        duration: Number(hit.duration || 8)
+        duration: Number(hit.duration || 8),
+        tags: hit.tags || ''
       };
     }).filter(Boolean);
   }
 
   async search(prompt, options = {}) {
-    const query = extractSearchQuery(prompt);
+    const query = options.precomputedQuery ? String(prompt || '').trim() : extractSearchQuery(prompt);
     const results = [];
 
     if (this.pexelsApiKey) {
@@ -204,7 +229,7 @@ class StockBRollService {
 
     for (const prompt of prompts.slice(0, maxClips)) {
       try {
-        const { query, results } = await this.search(prompt, { mediaType, orientation, perPage: 4 });
+        const { query, results } = await this.search(prompt, { mediaType, orientation, perPage: 10, precomputedQuery: Boolean(options.precomputedQueries) });
         const picked = results.find(item => !seenIds.has(`${item.provider}:${item.externalId}`)) || results[0];
         if (!picked) continue;
         seenIds.add(`${picked.provider}:${picked.externalId}`);

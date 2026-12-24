@@ -91,7 +91,43 @@ class ProductionManagementAgent {
       
       // Save to database
       await this.db.saveProductionData(productionData);
-      
+
+      // Pre-render Hook QA gate (must score >= 8.0/10 before spending TTS/FFmpeg render time)
+      try {
+        const { HookQAService, HOOK_PASS_SCORE } = require('../utils/hook-qa-service');
+        const hookQa = new HookQAService({ logger: this.logger, passScore: HOOK_PASS_SCORE });
+        if (hookQa.ai) {
+          const rawHook = typeof script.hook === 'object' ? (script.hook?.text || '') : (script.hook || '');
+          const hookCandidate = String(rawHook).trim()
+            || String(script.fullScript || '').split(/(?<=[.!?])\s+/)[0]
+            || script.title
+            || '';
+          const hookResult = await hookQa.ensureStrongHook({
+            title: seo?.title || script.title || productionId,
+            topic: strategy?.topic || script.title || '',
+            hookText: hookCandidate,
+            fullScript: script.fullScript || '',
+            channel: process.env.CHANNEL_NAME || ''
+          }, { maxRewrites: 3, strict: false });
+          productionData.assets.hookQA = hookResult.report;
+          if (hookResult.improved && hookResult.report.passed) {
+            if (script.hook && typeof script.hook === 'object') {
+              script.hook.text = hookResult.selectedHook;
+            } else {
+              script.hook = hookResult.selectedHook;
+            }
+            if (typeof script.fullScript === 'string' && hookCandidate && script.fullScript.startsWith(hookCandidate)) {
+              script.fullScript = hookResult.selectedHook + script.fullScript.slice(hookCandidate.length);
+            }
+            this.logger.info(`Hook QA auto-upgraded hook (${hookResult.report.score}/10 PASS)`);
+          } else if (!hookResult.report.passed) {
+            this.logger.warn(`Hook QA below ${HOOK_PASS_SCORE}/10 (${hookResult.report.score}/10) — flagged for review`);
+          }
+        }
+      } catch (hookError) {
+        this.logger.warn(`Pre-render Hook QA skipped: ${hookError.message}`);
+      }
+
       // Generate video content
       await this.generateVideoContent(productionData);
       
@@ -627,6 +663,22 @@ class ProductionManagementAgent {
       );
       
       this.logger.info('AI video assembly complete');
+
+      // Automatic post-render Video Expert QA (non-fatal; saves contact sheet + JSON report)
+      try {
+        const { VideoQAService } = require('../utils/video-qa-service');
+        const qa = new VideoQAService({ logger: this.logger });
+        const qaReport = await qa.reviewVideo(finalVideoPath, {
+          title: productionData.seo?.title || productionData.script?.title || productionData.id,
+          topic: productionData.strategy?.topic || productionData.script?.title || '',
+          script: productionData.script?.fullScript || '',
+          vertical: false
+        });
+        productionData.assets.videoQA = qaReport;
+      } catch (qaError) {
+        this.logger.warn(`Post-render Video QA skipped: ${qaError.message}`);
+      }
+
       return finalVideoPath;
     } catch (error) {
       this.logger.error('AI video assembly failed:', error);

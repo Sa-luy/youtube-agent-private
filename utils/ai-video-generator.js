@@ -679,14 +679,38 @@ class AIVideoGenerator {
       // Optional free stock B-roll video clips (Pexels / Pixabay) when configured
       const studioSettings = await this.getStudioMediaSettings();
       if (this.stockBRoll?.isAvailable() && studioSettings.stockBrollEnabled) {
-        const prompts = [
+        const rawScenes = [
           script?.hook?.text || script?.title,
           ...((script?.mainContent?.sections || []).map(section => `${section.title || ''} ${typeof section.content === 'string' ? section.content : ''}`))
         ].filter(Boolean);
-        const stockClips = await this.stockBRoll.fetchForScenes(prompts, {
+        let stockPrompts = rawScenes;
+        let precomputedQueries = false;
+        try {
+          const { AITextService } = require('./ai-text-service');
+          const aiText = new AITextService(this.credentials);
+          if (aiText.isAvailable()) {
+            const count = Math.min(8, Math.max(4, rawScenes.length));
+            const raw = await aiText.generateText(
+              `Convert this documentary topic and scenes into ${count} concrete, filmable stock-video search queries for Pixabay.\n` +
+              `Rules: 2-3 simple physical nouns/verbs per line (e.g. "jet airplane takeoff", "airport runway sunset", "subway train tunnel").\n` +
+              `NO abstract words (dream, noise, tragedy, economy, welcome, hook, conclusion, history). NO years or numbers. One query per line, no numbering.\n\n` +
+              `Title: ${script?.title || ''}\nScenes:\n${rawScenes.slice(0, 6).map(s => String(s).slice(0, 140)).join('\n')}`,
+              { maxTokens: 200, temperature: 0.3 }
+            );
+            const lines = String(raw || '').split(/\r?\n/).map(l => l.replace(/^[-*\d.)\s"]+|[".]+$/g, '').trim()).filter(l => l.split(/\s+/).length >= 1 && l.split(/\s+/).length <= 4);
+            if (lines.length >= 2) {
+              stockPrompts = lines.slice(0, count);
+              precomputedQueries = true;
+            }
+          }
+        } catch (qErr) {
+          this.logger.warn(`AI visual query planning failed, falling back: ${qErr.message}`);
+        }
+        const stockClips = await this.stockBRoll.fetchForScenes(stockPrompts, {
           mediaType: 'video',
           orientation: options.orientation || 'landscape',
-          maxClips: Math.min(6, Math.max(2, prompts.length))
+          maxClips: Math.min(8, Math.max(3, stockPrompts.length)),
+          precomputedQueries
         });
         if (stockClips.length) {
           this.lastStockAssets = stockClips;
@@ -1332,6 +1356,15 @@ class AIVideoGenerator {
     const bgmVolume = Math.min(0.6, Math.max(0.02, Number(options.bgmVolume ?? studioSettings.bgmVolume ?? 0.16)));
     const useLoudnorm = isLoudnormEnabled(studioSettings.stored, options);
     const loudnormFilter = buildLoudnormFilter(options);
+    // Bound looped inputs explicitly: with -filter_complex loudnorm + -c:v copy,
+    // FFmpeg's -shortest alone can fail to stop -stream_loop -1 on EOF.
+    const durationCapArgs = [];
+    if (options.loopVideo || bgmPath) {
+      const audioDuration = await getMediaDuration(audioPath);
+      if (Number.isFinite(audioDuration) && audioDuration > 0) {
+        durationCapArgs.push('-t', audioDuration.toFixed(2));
+      }
+    }
 
     if (bgmPath || captionsPath || useLoudnorm) {
       const args = ['-y', ...videoInput, '-i', audioPath];
@@ -1367,10 +1400,10 @@ class AIVideoGenerator {
       } else {
         args.push('-c:v', 'copy');
       }
-      args.push('-c:a', 'aac', '-b:a', '192k', '-shortest', muxPath);
+      args.push('-c:a', 'aac', '-b:a', '192k', ...durationCapArgs, '-shortest', muxPath);
       await runFFmpeg(args);
     } else {
-      await runFFmpeg(['-y', ...videoInput, '-i', audioPath, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-shortest', muxPath]);
+      await runFFmpeg(['-y', ...videoInput, '-i', audioPath, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', ...durationCapArgs, '-shortest', muxPath]);
     }
 
     if (muxPath !== outputPath) {

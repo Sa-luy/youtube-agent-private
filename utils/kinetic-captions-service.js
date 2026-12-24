@@ -126,7 +126,7 @@ function buildTimedWords(scenes = [], totalDuration = 0) {
   const normalizedScenes = Array.isArray(scenes) ? scenes : [];
   const timedWords = [];
 
-  const totalSceneDuration = normalizedScenes.reduce((sum, scene) => sum + Math.max(0.5, Number(scene?.duration || 0)), 0);
+  const totalSceneDuration = normalizedScenes.reduce((sum, scene) => sum + Math.max(0, Number(scene?.duration || 0)), 0);
   const targetDuration = Number(totalDuration) > 0 ? Number(totalDuration) : Math.max(1, totalSceneDuration);
   const scale = totalSceneDuration > 0 ? targetDuration / totalSceneDuration : 1;
 
@@ -203,12 +203,12 @@ function buildKineticASS(scenes, totalDuration, options = {}) {
   const marginH = vertical ? 64 : 110;
 
   const timedWords = buildTimedWords(scenes, totalDuration);
-  const chunks = chunkTimedWords(timedWords, style.wordsPerChunk || 3);
+  const chunks = chunkTimedWords(timedWords, options.wordsPerChunk || style.wordsPerChunk || 3);
 
   const header = [
     '[Script Info]',
     'ScriptType: v4.00+',
-    'WrapStyle: 2',
+    'WrapStyle: 0',
     'ScaledBorderAndShadow: yes',
     `PlayResX: ${width}`,
     `PlayResY: ${height}`,
