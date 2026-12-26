@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:19:19.926Z",
+  "updatedAt": "2026-12-26T09:22:38.955Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -184,7 +184,13 @@
         "earth phenomena",
         "rare stones"
       ],
-      "topics": []
+      "topics": [
+        "The Cave Where Crystals Grow Bigger Than Buses (Naica Mexico)",
+        "The Volcano That Actually Burns Neon Blue (Kawah Ijen)",
+        "Why Ordinary Rocks Glow Like Lava Under UV Light (Yooperlites)",
+        "The Volcanic Glass Blade Sharper Than Steel (Obsidian)",
+        "How Giant Purple Crystals Grow Inside Solid Rock (Amethyst Geodes)"
+      ]
     }
   ]
 }
