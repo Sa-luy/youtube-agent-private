@@ -1,5 +1,6 @@
 const { Logger } = require('../utils/logger');
 const { AITextService } = require('../utils/ai-text-service');
+const { getExclusionPromptText } = require('../utils/channel-registry');
 
 class ContentStrategyAgent {
   constructor(db, credentials) {
@@ -364,6 +365,7 @@ Constraints: ${channelStrategy.constraints || 'none'}
 Research signals: ${JSON.stringify(research.signals)}
 Allowed source catalog: ${JSON.stringify(research.sourceCatalog)}
 Recent topics to avoid repeating: ${JSON.stringify(research.recentTopics)}
+${getExclusionPromptText()}
 Operator-approved performance learnings to apply: ${JSON.stringify(research.approvedLearnings)}
 
 Do not invent trend data, statistics, sources, URLs, or factual claims. Use only exact URLs from the supplied source catalog. Apply only the supplied approved learnings; pending or rejected recommendations are not authorized. Prefer evergreen topics when the supplied signals are weak. Learnings with category "audience_demand" are audience-requested topics mined from real comments on published videos; prefer planning a video that directly answers one when it fits the channel objective, and cite it in the rationale.`;
@@ -456,6 +458,7 @@ Return only valid JSON with this exact shape:
 Requested topic: ${requestedTopic || 'none'}
 Trending topics available: ${trendingTopics || 'Technology Trends'}
 Channel target audience: ${process.env.TARGET_AUDIENCE || 'General audience interested in educational content'}
+${getExclusionPromptText()}
 Avoid fabricated claims and unsupported numbers.`;
 
     try {

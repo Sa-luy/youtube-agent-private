@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T03:02:00Z",
+  "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
+  "channels": [
+    {
+      "name": "Forgotten Blueprints",
+      "handle": "@forgottenblueprints-t3j",
+      "workspace": "default",
+      "machine": "machine-1",
+      "status": "active",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-US-AndrewNeural",
+      "bgm": "documentary_warm_bed.mp3",
+      "scheduleSlotVN": "20:00",
+      "niche": "Forgotten engineering and aviation history",
+      "subNiche": "Iconic aviation legends, megastructures, maritime/engineering failures and historical infrastructure",
+      "keywords": [
+        "forgotten engineering",
+        "aviation history",
+        "supersonic jet",
+        "concorde",
+        "sr-71 blackbird",
+        "hindenburg",
+        "titanic rivets",
+        "spruce goose",
+        "avro arrow",
+        "megastructure",
+        "industrial history",
+        "victorian engineering",
+        "historical aircraft"
+      ],
+      "topics": [
+        "Why Concorde Vanished Forever",
+        "The Secret 1870 Subway Built Under New York",
+        "How Australia Carved a River Through Solid Rock",
+        "Why Canada Destroyed Its Fastest Jet (Avro Arrow)",
+        "How Victorian Sewers Saved London",
+        "Why the Fastest Jet Ever Built Leaked Fuel on the Runway (SR-71 Blackbird)",
+        "Why the Hindenburg Burned in Just 37 Seconds",
+        "Did Tiny Cheap Rivets Help Sink the Titanic",
+        "Why Howard Hughes Built a Giant Wooden Plane That Flew Once (Spruce Goose)"
+      ]
+    },
+    {
+      "name": "Orbit Archive",
+      "handle": "@orbitarchive-e9u",
+      "workspace": "orbit-archive",
+      "machine": "machine-1",
+      "status": "active",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-GB-OliverNeural",
+      "bgm": "cosmic_space_drone.mp3",
+      "scheduleSlotVN": "21:00",
+      "niche": "Space and NASA mysteries",
+      "subNiche": "Space exploration anomalies, planetary storms, telescopes, black holes, and spacecraft engineering",
+      "keywords": [
+        "space mysteries",
+        "nasa",
+        "apollo 11",
+        "apollo 13",
+        "voyager 1",
+        "pale blue dot",
+        "hubble telescope",
+        "james webb",
+        "saturn hexagon",
+        "jupiter great red spot",
+        "black hole",
+        "messier 87",
+        "olympus mons",
+        "mars volcano",
+        "astronomy",
+        "solar system"
+      ],
+      "topics": [
+        "The 1202 Alarm That Nearly Aborted Apollo 11",
+        "The Most Haunting Photo Ever Taken by NASA (Voyager 1 Pale Blue Dot)",
+        "How Duct Tape Saved Apollo 13",
+        "The Tiny Mistake That Blinded Hubble",
+        "The 344 Ways James Webb Could Have Failed",
+        "The Giant Six-Sided Storm Spinning on Saturn",
+        "Jupiter's Giant Storm Is Quietly Shrinking",
+        "How Eight Telescopes Photographed an Unseeable Black Hole (M87*)",
+        "The Mars Volcano Three Times Taller Than Everest (Olympus Mons)"
+      ]
+    }
+  ]
+}
