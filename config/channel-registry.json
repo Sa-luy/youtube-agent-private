@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T03:02:00Z",
+  "updatedAt": "2026-12-26T07:00:06.730Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -84,6 +84,79 @@
         "Jupiter's Giant Storm Is Quietly Shrinking",
         "How Eight Telescopes Photographed an Unseeable Black Hole (M87*)",
         "The Mars Volcano Three Times Taller Than Everest (Olympus Mons)"
+      ]
+    },
+    {
+      "name": "Market Autopsy",
+      "handle": "@marketautopsyfiles-hq",
+      "workspace": "default",
+      "machine": "laptop-2",
+      "status": "active",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-US-ChristopherNeural",
+      "bgm": "market-autopsy-ambient.mp3",
+      "scheduleSlotVN": "19:30",
+      "niche": "Business failures and money history",
+      "subNiche": "Corporate collapses, fatal boardroom decisions, retail/tech battles, and unexpected brand origins",
+      "keywords": [
+        "business failures",
+        "corporate collapse",
+        "business history",
+        "money history",
+        "company autopsy",
+        "blockbuster",
+        "netflix",
+        "kodak",
+        "nokia",
+        "sears",
+        "amazon",
+        "play-doh",
+        "retail collapse",
+        "tech history"
+      ],
+      "topics": [
+        "Why Blockbuster Rejected Netflix for 50 Million Dollars",
+        "How Kodak Invented the Digital Camera Then Killed Itself",
+        "The Rise and Collapse of Nokia",
+        "Why Sears Lost to Amazon Despite Inventing It First",
+        "How Play-Doh Started as a Failing Wallpaper Cleaner"
+      ]
+    },
+    {
+      "name": "Abyss Archive",
+      "handle": "@abyssarchive-sl",
+      "workspace": "abyss-archive",
+      "machine": "laptop-2",
+      "status": "active",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-AU-WilliamMultilingualNeural",
+      "bgm": "abyss-archive-ambient.mp3",
+      "scheduleSlotVN": "21:30",
+      "niche": "Lost ships and deep ocean mysteries",
+      "subNiche": "Historic shipwrecks, vanished crews, Great Lakes and Atlantic disasters, and NOAA deep-sea discoveries",
+      "keywords": [
+        "lost ships",
+        "shipwrecks",
+        "deep ocean mysteries",
+        "maritime history",
+        "ghost ships",
+        "edmund fitzgerald",
+        "mary celeste",
+        "uss cyclops",
+        "rms lusitania",
+        "titanic wreck",
+        "bermuda triangle",
+        "noaa",
+        "naval history"
+      ],
+      "topics": [
+        "The Final 20 Minutes of the SS Edmund Fitzgerald",
+        "The Ghost Ship Mary Celeste Explained",
+        "How 306 Men Vanished With the USS Cyclops",
+        "The 18-Minute Sinking of the RMS Lusitania",
+        "What Scientists Found Deep Inside the Titanic Wreck"
       ]
     }
   ]
