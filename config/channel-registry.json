@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:00:06.730Z",
+  "updatedAt": "2026-12-26T07:19:19.926Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -158,6 +158,33 @@
         "The 18-Minute Sinking of the RMS Lusitania",
         "What Scientists Found Deep Inside the Titanic Wreck"
       ]
+    },
+    {
+      "name": "Prismatic Earth",
+      "handle": "@prismaticearth",
+      "workspace": "default",
+      "machine": "vps",
+      "status": "pending-setup",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-CA-LiamNeural",
+      "bgm": "crystal_cavern_shimmer.mp3",
+      "scheduleSlotVN": "22:00",
+      "niche": "Rare minerals, glowing gemstones, and extreme geology",
+      "subNiche": "Fluorescent crystals, volcanic phenomena, crystal caves, and extreme Earth chemistry",
+      "keywords": [
+        "minerals",
+        "crystals",
+        "gemstones",
+        "geology",
+        "fluorescent rocks",
+        "crystal caves",
+        "volcanoes",
+        "lava",
+        "earth phenomena",
+        "rare stones"
+      ],
+      "topics": []
     }
   ]
 }
