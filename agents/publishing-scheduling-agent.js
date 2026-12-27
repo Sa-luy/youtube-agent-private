@@ -144,6 +144,22 @@ class PublishingSchedulingAgent {
       if (scheduleEntry.youtubeId) {
         return this.reconcileUploadedVideo(scheduleEntry);
       }
+      if (process.env.QA_STRICT_MODE !== 'false') {
+        const hookQA = productionBundle?.assets?.hookQA || scheduleEntry.metadata?.hookQA;
+        const videoQA = productionBundle?.assets?.videoQA || scheduleEntry.metadata?.videoQA;
+        if (!hookQA || hookQA.passed !== true || Number(hookQA.score) < 8) {
+          const error = new Error(`Publishing is blocked by Hook QA gate (${hookQA?.score ?? 'missing'}/10; required >= 8.0/10 PASS).`);
+          error.status = 409;
+          error.code = 'HOOK_QA_BLOCKED';
+          throw error;
+        }
+        if (!videoQA || videoQA.passed !== true || Number(videoQA.score) < 7.5) {
+          const error = new Error(`Publishing is blocked by Video QA gate (${videoQA?.score ?? 'missing'}/10; required >= 7.5/10 PASS).`);
+          error.status = 409;
+          error.code = 'VIDEO_QA_BLOCKED';
+          throw error;
+        }
+      }
       if (['uploading', 'reconciliation_required'].includes(scheduleEntry.status)) {
         const error = new Error('A previous upload may have reached YouTube without returning a video ID. Reconcile the channel before attempting another upload.');
         error.status = 409;
@@ -438,7 +454,7 @@ class PublishingSchedulingAgent {
         await this.publishContent(entry.productionId);
         this.logger.info(`Auto-published: ${entry.title}`);
       } catch (error) {
-        if (error.code === 'READINESS_BLOCKED') {
+        if (['READINESS_BLOCKED', 'HOOK_QA_BLOCKED', 'VIDEO_QA_BLOCKED'].includes(error.code)) {
           this.logger.warn(error.message);
           continue;
         }

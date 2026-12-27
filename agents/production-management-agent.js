@@ -92,7 +92,8 @@ class ProductionManagementAgent {
       // Save to database
       await this.db.saveProductionData(productionData);
 
-      // Pre-render Hook QA gate (must score >= 8.0/10 before spending TTS/FFmpeg render time)
+      // Pre-render Hook QA hard gate (must score >= 8.0/10 before spending TTS/FFmpeg render time)
+      const qaStrict = process.env.QA_STRICT_MODE !== 'false';
       try {
         const { HookQAService, HOOK_PASS_SCORE } = require('../utils/hook-qa-service');
         const hookQa = new HookQAService({ logger: this.logger, passScore: HOOK_PASS_SCORE });
@@ -108,7 +109,7 @@ class ProductionManagementAgent {
             hookText: hookCandidate,
             fullScript: script.fullScript || '',
             channel: process.env.CHANNEL_NAME || ''
-          }, { maxRewrites: 3, strict: false });
+          }, { maxRewrites: 3, strict: qaStrict });
           productionData.assets.hookQA = hookResult.report;
           if (hookResult.improved && hookResult.report.passed) {
             if (script.hook && typeof script.hook === 'object') {
@@ -125,6 +126,14 @@ class ProductionManagementAgent {
           }
         }
       } catch (hookError) {
+        if (hookError.hookReport) {
+          productionData.assets.hookQA = hookError.hookReport;
+          productionData.status = 'qa_blocked';
+          await this.db.saveProductionData(productionData).catch(() => {});
+          hookError.code = 'HOOK_QA_BLOCKED';
+          hookError.status = 409;
+          throw hookError;
+        }
         this.logger.warn(`Pre-render Hook QA skipped: ${hookError.message}`);
       }
 
@@ -664,23 +673,38 @@ class ProductionManagementAgent {
       
       this.logger.info('AI video assembly complete');
 
-      // Automatic post-render Video Expert QA (non-fatal; saves contact sheet + JSON report)
+      // Automatic post-render Video Expert QA hard gate (saves contact sheet + blocks failing videos)
       try {
         const { VideoQAService } = require('../utils/video-qa-service');
         const qa = new VideoQAService({ logger: this.logger });
+        const isVertical = process.env.VIDEO_ASPECT_RATIO === '9:16'
+          || productionData.strategy?.length === 'short'
+          || productionData.format === 'short';
         const qaReport = await qa.reviewVideo(finalVideoPath, {
           title: productionData.seo?.title || productionData.script?.title || productionData.id,
           topic: productionData.strategy?.topic || productionData.script?.title || '',
           script: productionData.script?.fullScript || '',
-          vertical: false
+          vertical: isVertical
         });
         productionData.assets.videoQA = qaReport;
+        if (process.env.QA_STRICT_MODE !== 'false' && qaReport && !qaReport.passed) {
+          productionData.status = 'qa_blocked';
+          const qaBlock = new Error(`Video QA blocked: scored ${qaReport.score}/10 (required >= 7.5/10). Inspect ${qaReport.gridPath || 'contact sheet'}`);
+          qaBlock.code = 'VIDEO_QA_BLOCKED';
+          qaBlock.status = 409;
+          qaBlock.videoReport = qaReport;
+          throw qaBlock;
+        }
       } catch (qaError) {
+        if (qaError.code === 'VIDEO_QA_BLOCKED') throw qaError;
         this.logger.warn(`Post-render Video QA skipped: ${qaError.message}`);
       }
 
       return finalVideoPath;
     } catch (error) {
+      if (error.code === 'VIDEO_QA_BLOCKED' || error.code === 'HOOK_QA_BLOCKED') {
+        throw error;
+      }
       this.logger.error('AI video assembly failed:', error);
       // Fallback to simulation
       return await this.simulateVideoAssembly(productionData);
