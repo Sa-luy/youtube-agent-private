@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T07:46:44.144Z",
+  "updatedAt": "2026-12-27T11:28:58.453Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -193,6 +193,57 @@
         "The Volcanic Glass Blade Sharper Than Steel (Obsidian)",
         "How Giant Purple Crystals Grow Inside Solid Rock (Amethyst Geodes)"
       ]
+    },
+    {
+      "name": "Relic Vault",
+      "handle": "@relicvault",
+      "workspace": "relic-vault",
+      "machine": "vps",
+      "status": "pending-setup",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-GB-HollieNeural",
+      "bgm": "ancient_bronze_drone.mp3",
+      "scheduleSlotVN": "18:30",
+      "niche": "Ancient civilizations and lost artifacts",
+      "subNiche": "Unsolved archaeological mysteries and bizarre ancient museum objects",
+      "keywords": [
+        "ancient artifacts",
+        "lost history",
+        "archaeology mysteries",
+        "ancient civilizations",
+        "roman dodecahedron",
+        "lycurgus cup",
+        "ancient technology",
+        "museum treasures"
+      ],
+      "topics": []
+    },
+    {
+      "name": "Sky Fury",
+      "handle": "@skyfury",
+      "workspace": "sky-fury",
+      "machine": "vps",
+      "status": "pending-setup",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-AU-NatashaNeural",
+      "bgm": "storm_horizon_ambience.mp3",
+      "scheduleSlotVN": "22:30",
+      "niche": "Weather and atmospheric phenomena",
+      "subNiche": "Rare meteorological anomalies, lightning storms, auroras, and extreme sky spectacles",
+      "keywords": [
+        "extreme weather",
+        "atmospheric anomalies",
+        "lightning storms",
+        "rare weather",
+        "meteorology",
+        "aurora borealis",
+        "supercell",
+        "fire rainbow",
+        "sky phenomena"
+      ],
+      "topics": []
     }
   ]
 }
