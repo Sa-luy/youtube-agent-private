@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T11:28:58.453Z",
+  "updatedAt": "2026-12-27T12:03:12.404Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -196,10 +196,10 @@
     },
     {
       "name": "Relic Vault",
-      "handle": "@relicvault",
+      "handle": "@relicvault-h2u",
       "workspace": "relic-vault",
       "machine": "vps",
-      "status": "pending-setup",
+      "status": "active",
       "region": "US/UK/AU/CA",
       "format": "hybrid-shorts-first",
       "voice": "en-GB-HollieNeural",
