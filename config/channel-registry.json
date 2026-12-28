@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T08:06:53.554Z",
+  "updatedAt": "2026-12-28T10:37:19.932Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -196,7 +196,9 @@
         "The Volcano That Actually Burns Neon Blue (Kawah Ijen)",
         "Why Ordinary Rocks Glow Like Lava Under UV Light (Yooperlites)",
         "The Volcanic Glass Blade Sharper Than Steel (Obsidian)",
-        "How Giant Purple Crystals Grow Inside Solid Rock (Amethyst Geodes)"
+        "How Giant Purple Crystals Grow Inside Solid Rock (Amethyst Geodes)",
+        "Why This Metal Grows Rainbow Staircase Crystals (Bismuth)",
+        "Why 40,000 Stone Columns Locked Into Perfect Hexagons (Giants Causeway)"
       ]
     },
     {
@@ -225,7 +227,10 @@
       "topics": [
         "Why This Ancient Roman Cup Changes Color Like Magic (Lycurgus Cup)",
         "The 2,000-Year-Old Bronze Object Nobody Can Explain (Roman Dodecahedron)",
-        "The 2,000-Year-Old Greek Gears That Predicted Eclipses (Antikythera Mechanism)"
+        "The 2,000-Year-Old Greek Gears That Predicted Eclipses (Antikythera Mechanism)",
+        "The Broken Slab That Unlocked 3,000 Years of Egypt (Rosetta Stone)",
+        "Why 8,000 Ancient Clay Soldiers Have Different Faces (Terracotta Army)",
+        "The 11,500-Year-Old Temple Older Than the Pyramids (Gobekli Tepe)"
       ]
     },
     {
@@ -255,7 +260,10 @@
       "topics": [
         "Why a Bright Green Storm Sky Means Take Cover Fast (Supercell Hail Physics)",
         "The Place Where Lightning Strikes 28 Times Every Minute (Catatumbo Lightning)",
-        "The Ultra-Rare Fire Rainbow That Forms Only in Ice (Circumhorizontal Arc)"
+        "The Ultra-Rare Fire Rainbow That Forms Only in Ice (Circumhorizontal Arc)",
+        "The Giant Red Jellyfish Lightning Above Thunderstorms (Red Sprites)",
+        "Why Solar Storms Paint the Night Sky Neon Green (Aurora Borealis)",
+        "Why These Strange Hanging Clouds Look Like Sky Bubbles (Mammatus Clouds)"
       ]
     }
   ]
