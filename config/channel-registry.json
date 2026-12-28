@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T12:46:39.751Z",
+  "updatedAt": "2026-12-28T07:02:27.574Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -40,7 +40,11 @@
         "Why the Fastest Jet Ever Built Leaked Fuel on the Runway (SR-71 Blackbird)",
         "Why the Hindenburg Burned in Just 37 Seconds",
         "Did Tiny Cheap Rivets Help Sink the Titanic",
-        "Why Howard Hughes Built a Giant Wooden Plane That Flew Once (Spruce Goose)"
+        "Why Howard Hughes Built a Giant Wooden Plane That Flew Once (Spruce Goose)",
+        "How Engineers Cooled Hoover Dam Without Waiting 125 Years",
+        "Why Wind Twisted a Brand-New Bridge Into Concrete Dust (Tacoma Narrows Bridge)",
+        "Why Square Windows Tore Apart the First Passenger Jet (De Havilland Comet)",
+        "Why the Panama Canal Uses Zero Pumps to Lift Giant Ships"
       ]
     },
     {
@@ -85,7 +89,8 @@
         "How Eight Telescopes Photographed an Unseeable Black Hole (M87*)",
         "The Mars Volcano Three Times Taller Than Everest (Olympus Mons)",
         "The Terrifying Truth About the Pillars of Creation",
-        "The Cracked Ice Moon Hiding Twice Earth's Oceans (Europa)"
+        "The Cracked Ice Moon Hiding Twice Earth's Oceans (Europa)",
+        "The Freezing Blue Planet Where It Rains Diamonds (Neptune)"
       ]
     },
     {
