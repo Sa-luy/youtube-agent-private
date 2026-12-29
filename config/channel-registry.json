@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T14:26:27.491Z",
+  "updatedAt": "2026-12-29T15:16:09.147Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -44,7 +44,11 @@
         "How Engineers Cooled Hoover Dam Without Waiting 125 Years",
         "Why Wind Twisted a Brand-New Bridge Into Concrete Dust (Tacoma Narrows Bridge)",
         "Why Square Windows Tore Apart the First Passenger Jet (De Havilland Comet)",
-        "Why the Panama Canal Uses Zero Pumps to Lift Giant Ships"
+        "Why the Panama Canal Uses Zero Pumps to Lift Giant Ships",
+        "The Soviet Sea Monster That Flew Just 15 Feet Above Water (KM Ekranoplan)",
+        "The Secret WWII Plan to Build an Aircraft Carrier Out of Ice (Project Habakkuk)",
+        "How Engineers Sawed a Giant Temple Into 1036 Blocks to Save It (Abu Simbel Relocation)",
+        "The Real Reason the Boeing 747 Has a Giant Hump"
       ]
     },
     {
