@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T15:24:22.976Z",
+  "updatedAt": "2026-12-29T23:08:18.450Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -137,7 +137,11 @@
         "How Kodak Invented the Digital Camera Then Killed Itself",
         "The Rise and Collapse of Nokia",
         "Why Sears Lost to Amazon Despite Inventing It First",
-        "How Play-Doh Started as a Failing Wallpaper Cleaner"
+        "How Play-Doh Started as a Failing Wallpaper Cleaner",
+        "How Xerox Invented the Modern PC Then Gave It Away",
+        "Why BlackBerry Mocked the iPhone Until It Lost Everything",
+        "Why Atari Buried 700,000 Cartridges in the New Mexico Desert",
+        "How Pan Am Built the Jet Age Then Went Bankrupt"
       ]
     },
     {
@@ -173,7 +177,15 @@
         "The Ghost Ship Mary Celeste Explained",
         "How 306 Men Vanished With the USS Cyclops",
         "The 18-Minute Sinking of the RMS Lusitania",
-        "What Scientists Found Deep Inside the Titanic Wreck"
+        "What Scientists Found Deep Inside the Titanic Wreck",
+        "How Explorers Found Shackleton's Endurance 10,000 Feet Down",
+        "What NOAA Found 36,000 Feet Inside the Mariana Trench",
+        "How One Biplane Doomed the Battleship Bismarck in 1941",
+        "Why NOAA Found 750-Degree Life Without Sunlight",
+        "Inside the Deepest Shipwrecks and Trenches Mapped by Science",
+        "Inside the Deepest Shipwreck Ever Found USS Johnston",
+        "The 17 Billion Dollar Sunken Treasure of the San Jose",
+        "What Actually Moves Into Shipwrecks Two Miles Underwater"
       ]
     },
     {
