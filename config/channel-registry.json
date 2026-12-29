@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T10:37:19.932Z",
+  "updatedAt": "2026-12-29T14:26:27.491Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -90,7 +90,11 @@
         "The Mars Volcano Three Times Taller Than Everest (Olympus Mons)",
         "The Terrifying Truth About the Pillars of Creation",
         "The Cracked Ice Moon Hiding Twice Earth's Oceans (Europa)",
-        "The Freezing Blue Planet Where It Rains Diamonds (Neptune)"
+        "The Freezing Blue Planet Where It Rains Diamonds (Neptune)",
+        "The Most Haunting Sound NASA Ever Recorded in Deep Space",
+        "The Tiny Unit Mistake That Destroyed a 125 Million Dollar Mars Orbiter (Mars Climate Orbiter)",
+        "The Blue Alien Planet Where It Rains Glass Sideways (HD 189733b)",
+        "What Actually Happens If You Fall Into a Black Hole (Spaghettification)"
       ]
     },
     {
