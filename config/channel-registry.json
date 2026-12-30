@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T23:08:18.450Z",
+  "updatedAt": "2026-12-30T09:24:12.527Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -141,7 +141,10 @@
         "How Xerox Invented the Modern PC Then Gave It Away",
         "Why BlackBerry Mocked the iPhone Until It Lost Everything",
         "Why Atari Buried 700,000 Cartridges in the New Mexico Desert",
-        "How Pan Am Built the Jet Age Then Went Bankrupt"
+        "How Pan Am Built the Jet Age Then Went Bankrupt",
+        "How Nintendo Went From Playing Cards to Dominating Video Games",
+        "How Private Equity Debt Quietly Destroyed Toys R Us",
+        "Why Sony Betamax Lost the Format War Despite Better Video"
       ]
     },
     {
