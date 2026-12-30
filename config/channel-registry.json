@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:01:19.856Z",
+  "updatedAt": "2026-12-30T15:30:01.820Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -316,7 +316,13 @@
         "pistol shrimp",
         "wildlife documentary"
       ],
-      "topics": []
+      "topics": [
+        "The Tiny Shrimp That Punches Hotter Than Boiling Water (Mantis Shrimp)",
+        "The Microscopic Animal That Survives Outer Space (Tardigrade)",
+        "The Fastest Animal on Earth Dives at 240 Miles an Hour (Peregrine Falcon)",
+        "The Frog That Freezes Solid Every Winter and Wakes Up (Wood Frog)",
+        "The Living Battery That Shocks Prey With 860 Volts (Electric Eel)"
+      ]
     }
   ]
 }
