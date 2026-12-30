@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T09:24:12.527Z",
+  "updatedAt": "2026-12-30T14:39:10.416Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -290,6 +290,33 @@
         "Why Solar Storms Paint the Night Sky Neon Green (Aurora Borealis)",
         "Why These Strange Hanging Clouds Look Like Sky Bubbles (Mammatus Clouds)"
       ]
+    },
+    {
+      "name": "Wild Pulse",
+      "handle": "@wildpulsevault",
+      "workspace": "wild-pulse",
+      "machine": "vps",
+      "status": "reserved",
+      "region": "US/UK/AU/CA",
+      "format": "hybrid-shorts-first",
+      "voice": "en-IE-ConnorNeural",
+      "bgm": "wild_pulse_ambience.mp3",
+      "scheduleSlotVN": "20:30",
+      "niche": "Extreme animal superpowers and wildlife survival science",
+      "subNiche": "Biomechanical predators, extreme adaptations, cavitation strikes, toxins, and survival physics",
+      "keywords": [
+        "animal superpowers",
+        "wildlife science",
+        "extreme animals",
+        "biology facts",
+        "nature survival",
+        "predators",
+        "mantis shrimp",
+        "tardigrade",
+        "pistol shrimp",
+        "wildlife documentary"
+      ],
+      "topics": []
     }
   ]
 }
