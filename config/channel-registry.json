@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:30:01.820Z",
+  "updatedAt": "2026-12-31T08:56:00.000Z",
   "note": "Shared registry synced via private Git across Machine 1, Laptop 2, and VPS. NEVER store secrets, emails, OAuth tokens, or channel IDs here.",
   "channels": [
     {
@@ -223,7 +223,9 @@
         "The Volcanic Glass Blade Sharper Than Steel (Obsidian)",
         "How Giant Purple Crystals Grow Inside Solid Rock (Amethyst Geodes)",
         "Why This Metal Grows Rainbow Staircase Crystals (Bismuth)",
-        "Why 40,000 Stone Columns Locked Into Perfect Hexagons (Giants Causeway)"
+        "Why 40,000 Stone Columns Locked Into Perfect Hexagons (Giants Causeway)",
+        "Why This Rock Traps a Literal Rainbow Inside Solid Stone (Precious Opal)",
+        "The Alien Neon Acid Lake That Boils on Earth (Dallol Danakil Depression)"
       ]
     },
     {
@@ -255,7 +257,9 @@
         "The 2,000-Year-Old Greek Gears That Predicted Eclipses (Antikythera Mechanism)",
         "The Broken Slab That Unlocked 3,000 Years of Egypt (Rosetta Stone)",
         "Why 8,000 Ancient Clay Soldiers Have Different Faces (Terracotta Army)",
-        "The 11,500-Year-Old Temple Older Than the Pyramids (Gobekli Tepe)"
+        "The 11,500-Year-Old Temple Older Than the Pyramids (Gobekli Tepe)",
+        "How Stone-Age Builders Moved 25-Ton Stones Without Wheels (Stonehenge)",
+        "The Hidden Bodies Buried Beneath Easter Island's Heads (Moai)"
       ]
     },
     {
@@ -288,7 +292,9 @@
         "The Ultra-Rare Fire Rainbow That Forms Only in Ice (Circumhorizontal Arc)",
         "The Giant Red Jellyfish Lightning Above Thunderstorms (Red Sprites)",
         "Why Solar Storms Paint the Night Sky Neon Green (Aurora Borealis)",
-        "Why These Strange Hanging Clouds Look Like Sky Bubbles (Mammatus Clouds)"
+        "Why These Strange Hanging Clouds Look Like Sky Bubbles (Mammatus Clouds)",
+        "The Floating Electric Orb Scientists Still Cannot Explain (Ball Lightning)",
+        "The Giant Spinning Water Tornado That Sucks Up the Sea (Waterspout)"
       ]
     },
     {
