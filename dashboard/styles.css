@@ -255,6 +255,8 @@ button.stat:hover, .review-card:hover { background: #202126; border-color: #4445
 .job-card > .icon, .activity > .icon { color: var(--muted); }
 .job-card > .icon.done, .activity.success .icon { color: var(--green); }
 .job-card > .icon.issue, .activity.error .icon { color: var(--red); }
+.activity.error { background: var(--red-soft); border-left: 3px solid var(--red); padding: 12px 10px; border-radius: 6px; }
+.activity.error strong { color: var(--red-hot); }
 .activity.warning .icon { color: var(--amber); }
 .job-meta, .timeline-meta, .idea-meta, .activity p { flex: 1; }
 .job-meta strong, .timeline-meta strong, .idea-meta strong, .activity strong { display: block; font-weight: 550; font-size: 13px; }
