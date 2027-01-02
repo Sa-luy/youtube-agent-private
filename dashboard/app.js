@@ -1150,9 +1150,19 @@ function renderPortfolio(portfolio = {}, currentId = 'default', system = {}) {
     const budgetText = ch.gates?.monthlyBudget !== null && ch.gates?.monthlyBudget !== undefined
       ? `${ch.gates.outcomeCurrency || 'USD'} ${Number(ch.gates.monthlyBudget).toLocaleString()}/mo`
       : 'No cap set';
-    const kpiText = ch.metrics?.primaryKpi
-      ? `${label(ch.metrics.primaryKpi)}${ch.metrics.targetValue ? ` · ${ch.metrics.targetValue}` : ''}`
-      : 'Mandate pending';
+    const targetNum = ch.metrics?.targetValue !== null && ch.metrics?.targetValue !== undefined ? Number(ch.metrics.targetValue) : null;
+    const liveViews = ch.metrics?.liveViews !== null && ch.metrics?.liveViews !== undefined ? Number(ch.metrics.liveViews) : null;
+    const liveSubs = ch.metrics?.liveSubscribers !== null && ch.metrics?.liveSubscribers !== undefined ? Number(ch.metrics.liveSubscribers) : null;
+    let kpiText = 'Mandate pending';
+    if (ch.metrics?.primaryKpi) {
+      if (ch.metrics.primaryKpi === 'views' && liveViews !== null && targetNum > 0) {
+        const pct = Math.min(999, (liveViews / targetNum) * 100).toFixed(1);
+        kpiText = `${label(ch.metrics.primaryKpi)} · ${liveViews.toLocaleString()} / ${targetNum.toLocaleString()} (${pct}%)${liveSubs !== null ? ` · ${liveSubs} subs` : ''}`;
+      } else {
+        kpiText = `${label(ch.metrics.primaryKpi)}${targetNum ? ` · ${targetNum.toLocaleString()}` : ''}`;
+      }
+    }
+    const publishedDisplay = ch.metrics?.liveVideos !== null && ch.metrics?.liveVideos !== undefined ? ch.metrics.liveVideos : (ch.metrics?.published ?? 0);
     const credLabel = ch.credentials?.youtubeAuthenticated
       ? 'YouTube OAuth isolated'
       : ch.isolatedCredentials ? 'Strict isolated keys' : 'Local studio / isolated DB';
@@ -1168,7 +1178,7 @@ function renderPortfolio(portfolio = {}, currentId = 'default', system = {}) {
       <h3>${escapeHTML(ch.name)}</h3>
       <p class="radar-angle">${escapeHTML(ch.metrics?.objective || 'Independent channel workspace with fail-closed review and publishing gates.')}</p>
       <div class="radar-scores">
-        <span><small>Published</small><b>${escapeHTML(ch.metrics?.published ?? 0)}</b></span>
+        <span><small>Published</small><b>${escapeHTML(publishedDisplay)}</b></span>
         <span><small>Review</small><b>${escapeHTML(ch.metrics?.needsReview ?? 0)}</b></span>
         <span><small>Scheduled</small><b>${escapeHTML(ch.metrics?.scheduled ?? 0)}</b></span>
         <span><small>Learnings</small><b>${escapeHTML(ch.metrics?.approvedLearnings ?? 0)}</b></span>

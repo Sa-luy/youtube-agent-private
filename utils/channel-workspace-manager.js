@@ -460,6 +460,22 @@ class ChannelWorkspaceManager {
       ? await ctx.agents.analytics.getRecentAnalytics(30).catch(() => ({ totalVideos: 0, averagePerformanceScore: 0 }))
       : { totalVideos: 0, averagePerformanceScore: 0 };
 
+    let liveChannel = null;
+    if (ctx.agents?.analytics?.getChannelSnapshot && !ctx.localOnlyMode) {
+      if (!this.liveStatsCache) this.liveStatsCache = new Map();
+      const cached = this.liveStatsCache.get(entry.id);
+      if (cached && Date.now() < cached.expiresAt) {
+        liveChannel = cached.value;
+      } else {
+        const snap = await ctx.agents.analytics.getChannelSnapshot().catch(() => null);
+        liveChannel = snap?.available ? snap.channel : null;
+        this.liveStatsCache.set(entry.id, {
+          expiresAt: Date.now() + (liveChannel ? 30 : 5) * 60 * 1000,
+          value: liveChannel
+        });
+      }
+    }
+
     const needsReview = pipeline.filter(item => ['needs_review', 'needs_attention'].includes(item.review_status)).length;
     const scheduled = schedule.filter(item => item.status === 'scheduled').length;
     const automationPaused = ctx.scheduler ? !ctx.scheduler.isEnabled : settings.automation_paused === 'true' || true;
@@ -489,6 +505,9 @@ class ChannelWorkspaceManager {
       },
       metrics: {
         published: Number(stats?.published || 0),
+        liveViews: liveChannel?.views ?? null,
+        liveSubscribers: liveChannel?.subscribers ?? null,
+        liveVideos: liveChannel?.videos ?? null,
         scheduled,
         needsReview,
         activeJobs: ctx.activeJobs ? ctx.activeJobs.size : 0,
@@ -512,7 +531,7 @@ class ChannelWorkspaceManager {
 
     const totals = {
       channels: channels.length,
-      totalPublished: channels.reduce((sum, ch) => sum + ch.metrics.published, 0),
+      totalPublished: channels.reduce((sum, ch) => sum + (ch.metrics.liveVideos ?? ch.metrics.published), 0),
       totalScheduled: channels.reduce((sum, ch) => sum + ch.metrics.scheduled, 0),
       totalNeedsReview: channels.reduce((sum, ch) => sum + ch.metrics.needsReview, 0),
       activeJobs: channels.reduce((sum, ch) => sum + ch.metrics.activeJobs, 0),
